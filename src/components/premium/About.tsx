@@ -37,11 +37,11 @@ export default function About() {
               <div className="absolute -inset-4 rounded-full bg-gradient-to-tr from-gold/30 via-gold/10 to-gold/30 animate-[spin_8s_linear_infinite] blur-sm" />
               <div className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full overflow-hidden border-2 border-gold/30 glow-gold">
                 <Image
-                  src="/perfil_web.jpg"
+                  src="/toni-retrato-presentacion.webp"
                   alt="Toni Real"
                   fill
-                  className="object-cover"
-                  priority
+                  className="object-cover object-center"
+                  sizes="(min-width: 640px) 320px, 256px"
                 />
               </div>
             </div>
