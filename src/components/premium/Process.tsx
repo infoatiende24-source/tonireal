@@ -65,23 +65,23 @@ const GoldIconTrophy = () => (
 const steps = [
   {
     icon: <GoldIconChat />,
-    title: "Contacto",
-    desc: "Me escribes por WhatsApp y comentamos tus necesidades. Una conversación rápida para entender exactamente qué necesita tu negocio.",
+    title: "Escucharnos",
+    desc: "Empezamos con una conversación, sin compromiso. Me cuentas tu situación, tus necesidades y lo que te gustaría mejorar.",
   },
   {
     icon: <GoldIconSearch />,
     title: "Análisis",
-    desc: "Analizo tu negocio a fondo y te propongo la mejor solución adaptada a tus objetivos y presupuesto.",
+    desc: "Exploramos juntos las alternativas. Si existe una solución útil, te propongo un alcance, un presupuesto y el siguiente paso.",
   },
   {
     icon: <GoldIconCode />,
     title: "Ejecución",
-    desc: "Implemento todo mientras tú sigues con tu negocio. Sin interrupciones, sin complicaciones técnicas para ti.",
+    desc: "Diseñamos y probamos lo acordado, respetando tu manera de trabajar. Tú conservas el control del proceso.",
   },
   {
     icon: <GoldIconTrophy />,
-    title: "Resultados",
-    desc: "Entrego tu proyecto listo para escalar ventas. Y te acompaño para asegurar que todo funcione perfectamente.",
+    title: "Acompañamiento",
+    desc: "Comprobamos lo que funciona en la práctica y ajustamos lo necesario, según lo que hayamos acordado.",
   },
 ];
 

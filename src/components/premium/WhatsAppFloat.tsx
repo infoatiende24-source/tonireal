@@ -11,11 +11,11 @@ function useMounted() {
 
 const quickOptions = [
   { emoji: "💬", label: "Automatizar mi WhatsApp", msg: "Hola Toni, quiero automatizar mi WhatsApp Business" },
-  { emoji: "🌐", label: "Landing Page profesional", msg: "Hola Toni, me interesa una landing page que convierta" },
+  { emoji: "🌐", label: "Web profesional", msg: "Hola Toni, me interesa una web para mi actividad" },
   { emoji: "🤖", label: "Chatbot con IA", msg: "Hola Toni, quiero un chatbot inteligente para mi negocio" },
-  { emoji: "📊", label: "Auditoría gratuita", msg: "Hola Toni, quiero mi auditoría gratuita de WhatsApp" },
+  { emoji: "📊", label: "Primera conversación", msg: "Hola Toni, me gustaría una primera conversación sobre mi actividad" },
   { emoji: "📦", label: "Catálogo de productos", msg: "Hola Toni, necesito configurar un catálogo en WhatsApp" },
-  { emoji: "🚀", label: "Escalar mis ventas", msg: "Hola Toni, quiero escalar ventas con automatización" },
+  { emoji: "🚀", label: "Aplicaciones a medida", msg: "Hola Toni, me gustaría explorar una aplicación personalizada" },
 ];
 
 export default function WhatsAppFloat() {
@@ -39,7 +39,7 @@ export default function WhatsAppFloat() {
 
   const handleSend = () => {
     const msg = message.trim() || "Hola Toni, me interesa saber más sobre tus servicios";
-    window.open(`https://wa.me/34667470862?text=${encodeURIComponent(msg)}`, "_blank");
+    window.open(`https://wa.me/34667470862?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
     setIsOpen(false);
     setMessage("");
     setSelectedOption(null);
@@ -73,7 +73,7 @@ export default function WhatsAppFloat() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.9 }}
             transition={{ duration: 0.3, ease: [0.4, 0, 0.2, 1] }}
-            className="absolute bottom-16 right-0 w-[340px] sm:w-[380px] rounded-2xl overflow-hidden shadow-2xl border border-gold/10"
+            className="absolute bottom-16 right-0 w-[min(340px,calc(100vw-3.5rem))] sm:w-[380px] rounded-2xl overflow-hidden shadow-2xl border border-gold/10"
           >
             {/* Header - WhatsApp Business style */}
             <div className="relative px-5 py-4 flex items-center gap-3"
@@ -87,7 +87,7 @@ export default function WhatsAppFloat() {
               <button
                 onClick={() => { setIsOpen(false); setSelectedOption(null); }}
                 className="absolute top-3 right-3 text-white/50 hover:text-white transition-colors z-10"
-                aria-label="Close chat"
+                aria-label="Cerrar opciones de contacto"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M18 6L6 18M6 6l12 12" />
@@ -117,7 +117,7 @@ export default function WhatsAppFloat() {
                 </div>
                 <p className="text-white/60 text-xs flex items-center gap-1 mt-0.5">
                   <span className="w-1.5 h-1.5 bg-[#25D366] rounded-full animate-pulse" />
-                  {selectedOption ? selectedOption : "En línea · Responde ahora"}
+                  {selectedOption ? selectedOption : "Prepara tu mensaje"}
                 </p>
               </div>
             </div>
@@ -154,7 +154,7 @@ export default function WhatsAppFloat() {
                           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#8696a0" strokeWidth="2">
                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
                           </svg>
-                          <span className="text-[11px] text-[#8696a0]">La comunicación es cifrada de extremo a extremo</span>
+                          <span className="text-[11px] text-[#8696a0]">Esto prepara un mensaje; no lo envía.</span>
                         </div>
                       </div>
                     </div>
@@ -166,7 +166,7 @@ export default function WhatsAppFloat() {
                         style={{ background: "#1f2c34", color: "#e9edef" }}
                       >
                         <p className="text-[13px] leading-relaxed">
-                          Soy Toni Real, experto en automatización de WhatsApp Business. ¿En qué te puedo ayudar hoy?
+                          ¿En qué podemos ayudarte? Elige un tema o escribe libremente lo que necesitas.
                         </p>
                         <span className="text-[10px] text-[#667781] mt-1.5 block text-right">
                           {new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })}
@@ -236,7 +236,7 @@ export default function WhatsAppFloat() {
                         style={{ background: "#1f2c34", color: "#e9edef" }}
                       >
                         <p className="text-[13px] leading-relaxed">
-                          Perfecto, te voy a ayudar con eso. Al hacer clic en enviar, abriré WhatsApp para que podamos hablar directamente. ¡Te respondo al instante!
+                          Al continuar se abrirá WhatsApp con el mensaje preparado. Tú decides si enviarlo.
                         </p>
                         <span className="text-[10px] text-[#667781] mt-1.5 block text-right">
                           {new Date().toLocaleTimeString("es-ES", { hour: "2-digit", minute: "2-digit" })}
@@ -284,7 +284,7 @@ export default function WhatsAppFloat() {
                   background: "linear-gradient(135deg, #cda862, #b48b3c)",
                   boxShadow: "0 2px 12px rgba(205,168,98,0.3)",
                 }}
-                aria-label="Enviar mensaje"
+                aria-label="Abrir borrador en WhatsApp"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="#050505">
                   <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z" />
@@ -298,6 +298,8 @@ export default function WhatsAppFloat() {
       {/* Float button - PNG icon with golden glow */}
       <motion.button
         onClick={() => setIsOpen(!isOpen)}
+        aria-label={isOpen ? "Cerrar contacto por WhatsApp" : "Abrir contacto por WhatsApp"}
+        aria-expanded={isOpen}
         whileHover={{ scale: 1.15 }}
         whileTap={{ scale: 0.9 }}
         className="relative flex items-center justify-center w-16 h-16 rounded-full transition-all duration-300"

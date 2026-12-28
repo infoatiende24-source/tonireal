@@ -27,16 +27,22 @@ export default function Auditoria() {
   const [formData, setFormData] = useState({
     nombre: "",
     negocio: "",
-    whatsapp: "",
-    usaWhatsapp: "",
+    necesidad: "",
   });
+
+  const message = [
+    "Hola Toni, me gustaría conversar sobre una posible solución.",
+    formData.nombre.trim() && `Nombre: ${formData.nombre.trim()}`,
+    formData.negocio.trim() && `Negocio o proyecto: ${formData.negocio.trim()}`,
+    formData.necesidad.trim() && `Necesidad: ${formData.necesidad.trim()}`,
+  ].filter(Boolean).join("\n");
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const msg = `Hola Toni, quiero una primera mirada a mi negocio.\n\nNombre: ${formData.nombre}\nNegocio: ${formData.negocio}\nWhatsApp: ${formData.whatsapp}\n¿Usas WhatsApp Business?: ${formData.usaWhatsapp}`;
+    if (!formData.necesidad.trim()) return;
     window.open(
-      `https://wa.me/34667470862?text=${encodeURIComponent(msg)}`,
-      "_blank"
+      `https://wa.me/34667470862?text=${encodeURIComponent(message)}`,
+      "_blank", "noopener,noreferrer"
     );
   };
 
@@ -69,13 +75,13 @@ export default function Auditoria() {
 
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
               Una primera mirada a{" "}
-              <span className="text-gradient-gold">tu negocio</span>
+              <span className="text-gradient-gold">tu actividad</span>
             </h2>
 
             <p className="text-[#a09888] text-lg leading-relaxed">
-              Cuéntame dónde notas más ruido: captación, atención, seguimiento o
-              procesos repetitivos. Recibirás una primera propuesta honesta para
-              saber si la web, la automatización o la IA pueden darte aire.
+              Cuéntame qué te gustaría mejorar: atención, procesos repetitivos,
+              organización o un proyecto que quieres desarrollar. Primero
+              comprenderemos si puedo ayudarte y qué siguiente paso tiene sentido.
             </p>
 
             {/* What you receive */}
@@ -102,8 +108,7 @@ export default function Auditoria() {
             </div>
 
             <p className="text-sm text-[#686868] flex items-center gap-2">
-              <span className="text-gold">💬</span> Te responderé por WhatsApp
-              en 24-48h
+              <span className="text-gold">💬</span> Puedes preparar un mensaje para iniciar la conversación por WhatsApp.
             </p>
           </motion.div>
 
@@ -119,98 +124,37 @@ export default function Auditoria() {
               </h3>
               <form onSubmit={handleSubmit} className="space-y-5">
                 <div>
-                  <label className="block text-sm text-[#a09888] mb-2">
-                    Tu nombre
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Ej: Juan García"
-                    value={formData.nombre}
-                    onChange={(e) =>
-                      setFormData({ ...formData, nombre: e.target.value })
-                    }
-                    className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-gold/10 focus:border-gold/30 focus:outline-none text-[#f5f0e8] placeholder:text-[#555] transition-colors"
-                  />
+                  <label htmlFor="contact-name" className="block text-sm text-[#a09888] mb-2">Tu nombre (opcional)</label>
+                  <input id="contact-name" type="text" autoComplete="given-name" maxLength={100}
+                    placeholder="¿Cómo te llamas?" value={formData.nombre}
+                    onChange={(e) => setFormData({ ...formData, nombre: e.target.value })}
+                    className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-gold/10 focus:border-gold/30 focus:outline-none text-[#f5f0e8] placeholder:text-[#777] transition-colors" />
                 </div>
                 <div>
-                  <label className="block text-sm text-[#a09888] mb-2">
-                    Nombre del negocio
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    placeholder="Ej: Clínica Dental Sonrisas"
-                    value={formData.negocio}
-                    onChange={(e) =>
-                      setFormData({ ...formData, negocio: e.target.value })
-                    }
-                    className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-gold/10 focus:border-gold/30 focus:outline-none text-[#f5f0e8] placeholder:text-[#555] transition-colors"
-                  />
+                  <label htmlFor="contact-project" className="block text-sm text-[#a09888] mb-2">Negocio o proyecto (opcional)</label>
+                  <input id="contact-project" type="text" autoComplete="organization" maxLength={150}
+                    placeholder="Tu actividad profesional" value={formData.negocio}
+                    onChange={(e) => setFormData({ ...formData, negocio: e.target.value })}
+                    className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-gold/10 focus:border-gold/30 focus:outline-none text-[#f5f0e8] placeholder:text-[#777] transition-colors" />
                 </div>
                 <div>
-                  <label className="block text-sm text-[#a09888] mb-2">
-                    WhatsApp
-                  </label>
-                  <input
-                    type="tel"
-                    required
-                    placeholder="+34 600 000 000"
-                    value={formData.whatsapp}
-                    onChange={(e) =>
-                      setFormData({ ...formData, whatsapp: e.target.value })
-                    }
-                    className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-gold/10 focus:border-gold/30 focus:outline-none text-[#f5f0e8] placeholder:text-[#555] transition-colors"
-                  />
+                  <label htmlFor="contact-need" className="block text-sm text-[#a09888] mb-2">¿Qué te gustaría mejorar?</label>
+                  <textarea id="contact-need" required rows={4} maxLength={700}
+                    placeholder="Cuéntame brevemente qué necesitas o qué quieres explorar."
+                    value={formData.necesidad}
+                    onChange={(e) => setFormData({ ...formData, necesidad: e.target.value })}
+                    className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-gold/10 focus:border-gold/30 focus:outline-none text-[#f5f0e8] placeholder:text-[#777] transition-colors resize-y" />
                 </div>
-                <div>
-                  <label className="block text-sm text-[#a09888] mb-2">
-                    ¿Usas WhatsApp Business actualmente?
-                  </label>
-                  <select
-                    required
-                    value={formData.usaWhatsapp}
-                    onChange={(e) =>
-                      setFormData({ ...formData, usaWhatsapp: e.target.value })
-                    }
-                    className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-gold/10 focus:border-gold/30 focus:outline-none text-[#f5f0e8] transition-colors appearance-none cursor-pointer"
-                  >
-                    <option value="" disabled className="bg-[#1a1a1a]">
-                      Selecciona una opción
-                    </option>
-                    <option value="No, uso WhatsApp normal" className="bg-[#1a1a1a]">
-                      No, uso WhatsApp normal
-                    </option>
-                    <option value="Sí, pero básico (solo chat)" className="bg-[#1a1a1a]">
-                      Sí, pero básico (solo chat)
-                    </option>
-                    <option value="Sí, con catálogo y respuestas" className="bg-[#1a1a1a]">
-                      Sí, con catálogo y respuestas
-                    </option>
-                    <option value="No estoy seguro" className="bg-[#1a1a1a]">
-                      No estoy seguro
-                    </option>
-                  </select>
-                </div>
-
-                <button
-                  type="submit"
-                  className="w-full btn-premium btn-premium-gold justify-center mt-4"
-                >
-                  Solicitar una primera mirada →
+                <p className="text-xs text-[#a09888] leading-relaxed">
+                  Tus datos se usan para preparar el mensaje en WhatsApp, no se envían automáticamente.
+                  Al continuar, WhatsApp se abrirá con el texto para que puedas revisarlo y decidir si lo envías.
+                  No incluyas información íntima, datos de clientes ni datos sanitarios.
+                </p>
+                <button type="submit" disabled={!formData.necesidad.trim()}
+                  className="w-full btn-premium btn-premium-gold justify-center mt-4 disabled:opacity-50 disabled:cursor-not-allowed">
+                  Preparar mensaje en WhatsApp →
                 </button>
-
-                <div className="flex flex-wrap justify-center gap-4 pt-2 text-xs text-[#686868]">
-                  <span className="flex items-center gap-1">
-                    <span className="text-gold">✓</span> Sin compromiso
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <span className="text-gold">⚡</span> Respuesta en 24-48h
-                  </span>
-                  <span className="flex items-center gap-1">
-                    <span className="text-gold">🎯</span> Sin coste
-                  </span>
-                </div>
+                <div className="text-center text-xs text-[#a09888]">Sin coste · Sin compromiso</div>
               </form>
             </div>
           </motion.div>

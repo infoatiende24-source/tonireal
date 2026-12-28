@@ -8,6 +8,7 @@ import { Menu, X } from "lucide-react";
 const navLinks = [
   { label: "Servicios", href: "#servicios" },
   { label: "Primera mirada", href: "#auditoria" },
+  { label: "Proyectos", href: "#proyectos" },
   { label: "Filosofía", href: "#filosofia" },
   { label: "Proceso", href: "#proceso" },
   { label: "Contacto", href: "#contacto" },
@@ -53,7 +54,7 @@ export default function Navbar() {
           </motion.a>
 
           {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-5 xl:gap-8">
             {navLinks.map((link) => (
               <a
                 key={link.href}
@@ -79,8 +80,9 @@ export default function Navbar() {
           {/* Mobile Toggle */}
           <button
             onClick={() => setMobileOpen(!mobileOpen)}
-            className="md:hidden relative z-10 w-10 h-10 flex items-center justify-center text-gold"
-            aria-label="Toggle menu"
+            className="lg:hidden relative z-10 w-10 h-10 flex items-center justify-center text-gold"
+            aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
+            aria-expanded={mobileOpen}
           >
             {mobileOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -95,7 +97,7 @@ export default function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-[#050505]/95 backdrop-blur-xl flex flex-col items-center justify-center gap-8"
+            className="fixed inset-0 z-40 lg:hidden bg-[#050505]/95 backdrop-blur-xl flex flex-col items-center justify-center gap-8"
           >
             {navLinks.map((link, i) => (
               <motion.a

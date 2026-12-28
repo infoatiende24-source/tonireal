@@ -52,38 +52,38 @@ const services = [
   {
     icon: <GoldIconWhatsApp />,
     title: "WhatsApp Business Profesional",
-    desc: "Convierte tu WhatsApp en una máquina de ventas 24/7. Catálogo, respuestas automáticas y sistema de seguimiento que trabaja mientras tú descansas.",
+    desc: "Organiza las consultas, las citas y el seguimiento para atender con más claridad, sin perder el trato humano.",
     features: [
-      "Configuración completa en 48h",
+      "Configuración adaptada a tu actividad",
       "Catálogo de productos/servicios",
       "Respuestas automáticas inteligentes",
       "Sistema de etiquetado de clientes",
-      "Plantillas de mensajes que venden",
+      "Plantillas de mensajes útiles y cercanos",
     ],
     featured: false,
   },
   {
     icon: <GoldIconGlobe />,
-    title: "Landing Pages que Convierten",
-    desc: "Páginas web diseñadas con un único objetivo: que el visitante te escriba por WhatsApp. Cada elemento está optimizado para generar la acción.",
+    title: "Webs que conectan",
+    desc: "Diseño espacios digitales claros que explican lo que haces y ayudan a las personas a encontrar una forma sencilla de contactar contigo.",
     features: [
       "Diseño premium personalizado",
       "Botón WhatsApp estratégico",
-      "100% optimizada para móvil",
-      "Formulario que captura leads",
+      "Diseño adaptable a móvil",
+      "Contacto sencillo y transparente",
       "SEO básico incluido",
     ],
     featured: false,
   },
   {
     icon: <GoldIconRobot />,
-    title: "Automatización Inteligente 24/7",
-    desc: "Respuestas instantáneas, seguimiento automático de clientes y campañas que se ejecutan solas. Tu negocio nunca duerme.",
+    title: "Automatización e IA a medida",
+    desc: "Simplifico tareas repetitivas y creo asistentes de IA que apoyan tu trabajo, con control humano y solo donde aporten valor.",
     features: [
       "Chatbot con IA conversacional",
-      "Respuestas en menos de 15 segundos",
-      "Seguimiento automático de leads",
-      "Campañas programadas",
+      "Respuestas a consultas frecuentes",
+      "Seguimiento de consultas y acuerdos",
+      "Flujos de trabajo personalizados",
       "Integración con CRM",
     ],
     featured: true,
@@ -109,7 +109,7 @@ export default function Services() {
             Soluciones que <span className="text-gradient-gold">Transforman</span> tu Negocio
           </h2>
           <p className="text-[#a09888] text-lg max-w-2xl mx-auto">
-            Diseñadas para convertir más consultas en ventas
+            Primero escuchamos. Después elegimos las herramientas que realmente pueden ayudarte.
           </p>
         </motion.div>
 
@@ -130,7 +130,7 @@ export default function Services() {
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-gold/10 border border-gold/20 mb-4">
                   <span className="w-1.5 h-1.5 bg-gold rounded-full animate-pulse" />
                   <span className="text-xs text-gold font-medium tracking-wider uppercase">
-                    Más popular
+                    A medida
                   </span>
                 </div>
               )}
@@ -165,12 +165,12 @@ export default function Services() {
               </ul>
 
               <a
-                href="https://wa.me/34667470862?text=Hola%20Toni,%20me%20interesa%20saber%20m%C3%A1s%20sobre%20${encodeURIComponent(service.title)}"
+                href={`https://wa.me/34667470862?text=${encodeURIComponent("Hola Toni, me gustaría conversar sobre " + service.title + ".")}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 mt-8 text-sm text-gold hover:text-gold-light transition-colors font-medium group/link"
               >
-                Saber más
+                Hablemos
                 <svg
                   width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"
                   className="transform group-hover/link:translate-x-1 transition-transform"

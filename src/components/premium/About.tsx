@@ -68,8 +68,8 @@ export default function About() {
 
             <p className="text-[#a09888] text-lg leading-relaxed">
               Antes de crear, escucho. Antes de automatizar, comprendo. Mi trabajo
-              une estrategia, diseño e IA para que un negocio funcione con más
-              presencia, sin perder su voz ni su humanidad.
+              une estrategia, diseño e IA para mejorar procesos, facilitar conexiones
+              y crear herramientas de autoconocimiento sin sustituir el criterio de nadie.
             </p>
 
             {/* Badges */}

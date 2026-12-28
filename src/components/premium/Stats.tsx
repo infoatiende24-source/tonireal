@@ -1,93 +1,32 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 
-const stats = [
-  { value: 50, suffix: "+", label: "Proyectos completados", icon: "★" },
-  { value: 100, suffix: "%", label: "Satisfacción clientes", icon: "♥" },
-  { value: 24, suffix: "h", label: "Tiempo de respuesta", icon: "⚡" },
+const principles = [
+  { title: "Escucha", label: "Comprender antes de proponer", icon: "◌" },
+  { title: "Claridad", label: "Soluciones con un propósito real", icon: "↗" },
+  { title: "Autonomía", label: "La tecnología a tu servicio", icon: "∞" },
 ];
-
-function AnimatedCounter({
-  target,
-  suffix,
-  isInView,
-}: {
-  target: number;
-  suffix: string;
-  isInView: boolean;
-}) {
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    if (!isInView) return;
-    let start = 0;
-    const duration = 2000;
-    const step = target / (duration / 16);
-    const timer = setInterval(() => {
-      start += step;
-      if (start >= target) {
-        setCount(target);
-        clearInterval(timer);
-      } else {
-        setCount(Math.floor(start));
-      }
-    }, 16);
-    return () => clearInterval(timer);
-  }, [isInView, target]);
-
-  return (
-    <span className="text-4xl sm:text-5xl font-display font-bold text-gradient-gold">
-      {count}
-      {suffix}
-    </span>
-  );
-}
 
 export default function Stats() {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
+  const isInView = useInView(ref, { once: true });
   return (
-    <section ref={ref} className="relative py-20 overflow-hidden">
-      {/* Background */}
+    <section ref={ref} aria-label="Principios de trabajo" className="relative py-20 overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-[#050505] via-[#0a0a08] to-[#050505]" />
-
-      {/* Subtle pattern */}
-      <div className="absolute inset-0 opacity-[0.02]"
-        style={{
-          backgroundImage: `radial-gradient(circle at 1px 1px, #cda862 1px, transparent 0)`,
-          backgroundSize: "40px 40px",
-        }}
-      />
-
-      <div className="relative z-10 max-w-6xl mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-4">
-          {stats.map((stat, i) => (
-            <motion.div
-              key={stat.label}
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.6, delay: i * 0.2 }}
-              className="flex flex-col items-center text-center p-8 rounded-2xl border border-gold/5 hover:border-gold/15 transition-all duration-500 group"
-            >
-              <span className="text-2xl mb-4 opacity-60 group-hover:opacity-100 transition-opacity">
-                {stat.icon}
-              </span>
-              <AnimatedCounter
-                target={stat.value}
-                suffix={stat.suffix}
-                isInView={isInView}
-              />
-              <p className="mt-3 text-sm text-[#a09888] tracking-wide uppercase">
-                {stat.label}
-              </p>
-            </motion.div>
-          ))}
-        </div>
+      <div className="relative z-10 max-w-6xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+        {principles.map((item, i) => (
+          <motion.div key={item.title} initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: .5, delay: i * .12 }}
+            className="flex flex-col items-center text-center p-8 rounded-2xl border border-gold/10">
+            <span aria-hidden="true" className="text-2xl mb-3 text-gold-light">{item.icon}</span>
+            <h2 className="text-3xl font-display font-bold text-gradient-gold">{item.title}</h2>
+            <p className="mt-3 text-sm text-[#a09888]">{item.label}</p>
+          </motion.div>
+        ))}
       </div>
-
       <div className="absolute bottom-0 left-0 right-0 cinematic-line" />
     </section>
   );

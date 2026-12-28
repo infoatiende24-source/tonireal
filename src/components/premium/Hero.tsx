@@ -20,30 +20,34 @@ export default function Hero() {
   const togglePlay = () => {
     if (!videoRef.current) return;
     if (videoRef.current.paused) {
-      videoRef.current.play();
-      setIsPlaying(true);
+      videoRef.current.play().then(() => setIsPlaying(true)).catch(() => setIsPlaying(false));
     } else {
       videoRef.current.pause();
       setIsPlaying(false);
     }
   };
 
-  const toggleFullscreen = () => {
-    if (!videoRef.current) return;
-    if (!document.fullscreenElement) {
-      videoRef.current.requestFullscreen?.();
-      if (videoRef.current.webkitRequestFullscreen) {
-        videoRef.current.webkitRequestFullscreen();
+  const toggleFullscreen = async () => {
+    const video = videoRef.current as (HTMLVideoElement & {
+      webkitRequestFullscreen?: () => void;
+      webkitEnterFullscreen?: () => void;
+    }) | null;
+    if (!video) return;
+    if (document.fullscreenElement) {
+      await document.exitFullscreen().catch(() => undefined);
+      return;
+    }
+    try {
+      if (video.requestFullscreen) {
+        await video.requestFullscreen();
+        setIsFullscreen(true);
+      } else if (video.webkitEnterFullscreen) {
+        video.webkitEnterFullscreen();
+      } else if (video.webkitRequestFullscreen) {
+        video.webkitRequestFullscreen();
       }
-      setIsFullscreen(true);
-      try {
-        screen.orientation.lock("landscape").catch(() => {});
-      } catch {
-        // orientation lock not supported
-      }
-    } else {
-      document.exitFullscreen?.();
-      setIsFullscreen(false);
+    } catch {
+      // The native video controls remain available if fullscreen is unsupported.
     }
   };
 
@@ -126,10 +130,9 @@ export default function Hero() {
               transition={{ duration: 0.8, delay: 0.6 }}
               className="text-lg text-[#a09888] leading-relaxed max-w-xl"
             >
-              No creo sistemas para sustituir a las personas. Diseño webs,
-              automatizaciones e inteligencia artificial para que tu negocio
-              atienda mejor, gane claridad y tú puedas volver a centrarte en lo
-              que importa.
+              Soy facilitador de soluciones y conexiones. Escucho lo que necesitas
+              y diseño webs, automatizaciones y aplicaciones de inteligencia
+              artificial que te ayudan a recuperar tiempo, claridad y autonomía.
             </motion.p>
 
             {/* CTA Buttons */}
@@ -140,8 +143,8 @@ export default function Hero() {
               className="flex flex-col sm:flex-row gap-4"
             >
               <a
-                href="https://wa.me/34667470862?text=Hola%20Toni,%20quiero%20automatizar%20mi%20WhatsApp"
-                target="blank"
+                href="https://wa.me/34667470862?text=Hola%20Toni%2C%20me%20gustar%C3%ADa%20conversar%20sobre%20mi%20proyecto"
+                target="_blank"
                 rel="noopener noreferrer"
                 className="relative group"
               >
@@ -154,12 +157,12 @@ export default function Hero() {
                     className="w-6 h-6 drop-shadow-[0_0_8px_rgba(205,168,98,0.8)]"
                   />
                   <span className="font-semibold text-[#050505] text-sm sm:text-base tracking-wide">
-                    Hablemos de tu negocio
+                    Empezar una conversación
                   </span>
                 </div>
               </a>
-              <a href="#filosofia" className="btn-premium btn-premium-outline">
-                Conocer mi enfoque
+              <a href="#proyectos" className="btn-premium btn-premium-outline">
+                Explorar proyectos
               </a>
             </motion.div>
           </div>
@@ -202,9 +205,12 @@ export default function Hero() {
                   className="w-full h-full object-cover"
                   playsInline
                   webkit-playsinline="true"
-                  preload="auto"
+                  preload="metadata"
                   poster="/Gemini_Generated_Image_i49obli49obli49o7.jpg"
                   controls
+                  onPlay={() => setIsPlaying(true)}
+                  onPause={() => setIsPlaying(false)}
+                  onEnded={() => setIsPlaying(false)}
                 >
                   <source
                     src="https://z-cdn-media.chatglm.cn/files/71baf600-0d4b-40d9-8a90-5d37cbce2917.mp4?auth_key=1805807449-c5cc95f9cbd840dda807f7cd6bb09527-0-f61f8fcc9f48c065678b357873571f57"

@@ -12,7 +12,7 @@ const contacts = [
       </svg>
     ),
     title: "WhatsApp",
-    detail: "Respuesta inmediata",
+    detail: "Contacto directo",
     value: "+34 667 470 862",
     href: "https://wa.me/34667470862?text=Hola%20Toni,%20me%20interesa%20saber%20m%C3%A1s%20sobre%20tus%20servicios",
   },
@@ -24,7 +24,7 @@ const contacts = [
       </svg>
     ),
     title: "Email",
-    detail: "Respuesta en 24h",
+    detail: "Escríbeme cuando quieras",
     value: "infoatiende24@gmail.com",
     href: "mailto:infoatiende24@gmail.com",
   },
@@ -89,7 +89,7 @@ export default function Contact() {
             ¿<span className="text-gradient-gold">Hablamos</span>?
           </h2>
           <p className="text-[#a09888]/90 text-lg max-w-xl mx-auto">
-            Estoy aquí para ayudarte a hacer crecer tu negocio con resultados reales desde el primer día
+            Hablemos sobre lo que necesitas. Si puedo aportar valor, exploraremos juntos cómo hacerlo.
           </p>
         </motion.div>
 
@@ -144,7 +144,7 @@ export default function Contact() {
           className="text-center"
         >
           <a
-            href="https://wa.me/34667470862?text=Hola%20Toni,%20quiero%20dejar%20de%20perder%20ventas"
+            href="https://wa.me/34667470862?text=Hola%20Toni%2C%20me%20gustar%C3%ADa%20empezar%20una%20conversaci%C3%B3n"
             target="_blank"
             rel="noopener noreferrer"
             className="relative inline-flex items-center gap-3 px-8 py-4 rounded-full font-semibold text-sm text-[#050505] transition-all duration-500 hover:-translate-y-1"
@@ -154,7 +154,7 @@ export default function Contact() {
             }}
           >
             <img src="/whatsapp_dorado.png" alt="WhatsApp" className="w-5 h-5 drop-shadow-[0_0_4px_rgba(205,168,98,0.6)]" />
-            Empieza ahora
+            Escríbeme sin compromiso
           </a>
         </motion.div>
 

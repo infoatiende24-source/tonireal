@@ -26,7 +26,7 @@ export default function CTASection() {
           className="space-y-8"
         >
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight">
-            ¿Qué parte de tu negocio te está{" "}
+            ¿Qué parte de tu actividad te está{" "}
             <span className="text-gradient-gold">robando más energía</span>?
           </h2>
 
@@ -36,7 +36,7 @@ export default function CTASection() {
           </p>
 
           <a
-            href="https://wa.me/34667470862?text=Hola%20Toni,%20quiero%20dejar%20de%20perder%20ventas"
+            href="https://wa.me/34667470862?text=Hola%20Toni%2C%20me%20gustar%C3%ADa%20explorar%20una%20soluci%C3%B3n"
             target="_blank"
             rel="noopener noreferrer"
             className="btn-premium btn-premium-gold text-base inline-flex"

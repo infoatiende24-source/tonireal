@@ -5,7 +5,7 @@ import Auditoria from "@/components/premium/Auditoria";
 import Services from "@/components/premium/Services";
 import About from "@/components/premium/About";
 import Process from "@/components/premium/Process";
-import Testimonials from "@/components/premium/Testimonials";
+import Projects from "@/components/premium/Projects";
 import CTASection from "@/components/premium/CTA";
 import Contact from "@/components/premium/Contact";
 import Footer from "@/components/premium/Footer";
@@ -23,7 +23,7 @@ export default function Home() {
       <Services />
       <About />
       <Process />
-      <Testimonials />
+      <Projects />
       <CTASection />
       <Contact />
       <Footer />

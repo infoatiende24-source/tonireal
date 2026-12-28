@@ -99,7 +99,8 @@ export default function LivingMindIntro() {
     };
     const render = (time: number) => {
       const progress = stageRef.current / (story.length - 1);
-      // The mind is already legible at the origin; it gains coherence rather than appearing from nowhere.\n      const shape = 0.32 + smooth((progress + 0.03) / 0.58) * 0.68;
+      // The mind is already legible at the origin; it gains coherence rather than appearing from nowhere.
+      const shape = 0.32 + smooth((progress + 0.03) / 0.58) * 0.68;
       const clarity = smooth((progress - 0.16) / 0.55);
       const portal = smooth((progress - 0.77) / 0.23);
       const scale = Math.min(width, height) * (width < 640 ? 0.87 : 0.94);
