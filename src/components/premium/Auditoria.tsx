@@ -39,7 +39,6 @@ export default function Auditoria() {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.necesidad.trim()) return;
     window.open(
       `https://wa.me/34667470862?text=${encodeURIComponent(message)}`,
       "_blank", "noopener,noreferrer"
@@ -138,21 +137,21 @@ export default function Auditoria() {
                     className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-gold/10 focus:border-gold/30 focus:outline-none text-[#f5f0e8] placeholder:text-[#777] transition-colors" />
                 </div>
                 <div>
-                  <label htmlFor="contact-need" className="block text-sm text-[#a09888] mb-2">¿Qué te gustaría mejorar?</label>
-                  <textarea id="contact-need" required rows={4} maxLength={700}
+                  <label htmlFor="contact-need" className="block text-sm text-[#a09888] mb-2">¿Qué te gustaría mejorar? (opcional)</label>
+                  <textarea id="contact-need" rows={4} maxLength={700}
                     placeholder="Cuéntame brevemente qué necesitas o qué quieres explorar."
                     value={formData.necesidad}
                     onChange={(e) => setFormData({ ...formData, necesidad: e.target.value })}
                     className="w-full px-4 py-3 rounded-xl bg-white/[0.03] border border-gold/10 focus:border-gold/30 focus:outline-none text-[#f5f0e8] placeholder:text-[#777] transition-colors resize-y" />
                 </div>
                 <p className="text-xs text-[#a09888] leading-relaxed">
-                  Tus datos se usan para preparar el mensaje en WhatsApp, no se envían automáticamente.
+                  Puedes escribir primero lo que necesitas o abrir WhatsApp directamente. No es obligatorio rellenar ningún campo.
                   Al continuar, WhatsApp se abrirá con el texto para que puedas revisarlo y decidir si lo envías.
                   No incluyas información íntima, datos de clientes ni datos sanitarios.
                 </p>
-                <button type="submit" disabled={!formData.necesidad.trim()}
-                  className="w-full btn-premium btn-premium-gold justify-center mt-4 disabled:opacity-50 disabled:cursor-not-allowed">
-                  Preparar mensaje en WhatsApp →
+                <button type="submit"
+                  className="w-full btn-premium btn-premium-gold justify-center mt-4">
+                  Abrir WhatsApp con mi mensaje →
                 </button>
                 <div className="text-center text-xs text-[#a09888]">Sin coste · Sin compromiso</div>
               </form>

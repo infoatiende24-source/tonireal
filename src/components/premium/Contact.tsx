@@ -35,7 +35,7 @@ export default function Contact() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="contacto" ref={ref} className="relative py-32 sm:py-40 overflow-hidden">
+    <section id="contacto" ref={ref} className="relative pt-[clamp(13rem,49vw,18rem)] sm:pt-[clamp(18rem,27vw,29rem)] pb-24 sm:pb-32 overflow-hidden">
       {/* === FUSED BACKGROUND IMAGE === */}
       <div className="absolute inset-0">
         {/* The photo as full-section background */}
@@ -43,8 +43,8 @@ export default function Contact() {
           src="/Gemini_Generated_Image_i49obli49obli49o7.jpg"
           alt=""
           fill
-          className="object-cover object-center"
-          priority
+          className="object-cover object-[53%_0%]"
+          sizes="100vw"
         />
 
         {/* Multi-layer gradient to fuse with the dark web */}
@@ -52,7 +52,7 @@ export default function Contact() {
         <div
           className="absolute inset-0"
           style={{
-            background: "linear-gradient(to bottom, #050505 0%, rgba(5,5,5,0.85) 15%, rgba(5,5,5,0.5) 35%, rgba(5,5,5,0.15) 50%, rgba(5,5,5,0.3) 70%, rgba(5,5,5,0.7) 85%, #0a0a0a 100%)",
+            background: "linear-gradient(to bottom, #050505 0%, rgba(5,5,5,0.22) 5%, rgba(5,5,5,0.04) 15%, rgba(5,5,5,0.08) 27%, rgba(5,5,5,0.65) 43%, rgba(5,5,5,0.78) 72%, rgba(5,5,5,0.85) 88%, #0a0a0a 100%)",
           }}
         />
 
@@ -65,7 +65,7 @@ export default function Contact() {
         />
 
         {/* Cinematic vignette */}
-        <div className="absolute inset-0 cinematic-vignette" />
+        <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at 53% 19%, transparent 12%, rgba(0,0,0,0.12) 47%, rgba(0,0,0,0.56) 100%)" }} />
 
         {/* Subtle grain texture */}
         <div
@@ -88,7 +88,7 @@ export default function Contact() {
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-[#f5f0e8]">
             ¿<span className="text-gradient-gold">Hablamos</span>?
           </h2>
-          <p className="text-[#a09888]/90 text-lg max-w-xl mx-auto">
+          <p className="text-[#e7dfd1] text-lg max-w-xl mx-auto drop-shadow-[0_2px_8px_rgba(0,0,0,0.95)]">
             Hablemos sobre lo que necesitas. Si puedo aportar valor, exploraremos juntos cómo hacerlo.
           </p>
         </motion.div>
@@ -111,9 +111,9 @@ export default function Contact() {
               transition={{ duration: 0.5, delay: 0.3 + i * 0.15 }}
               className="flex-1 p-6 rounded-2xl text-center group transition-all duration-500 hover:-translate-y-1"
               style={{
-                background: "rgba(5,5,5,0.55)",
-                backdropFilter: "blur(20px)",
-                WebkitBackdropFilter: "blur(20px)",
+                background: "rgba(5,5,5,0.68)",
+                backdropFilter: "blur(12px)",
+                WebkitBackdropFilter: "blur(12px)",
                 border: "1px solid rgba(205,168,98,0.12)",
                 boxShadow: "0 8px 32px rgba(0,0,0,0.3)",
               }}
@@ -130,7 +130,7 @@ export default function Contact() {
               <h3 className="font-display text-lg font-bold mb-1 text-[#f5f0e8] group-hover:text-gold-light transition-colors">
                 {contact.title}
               </h3>
-              <p className="text-xs text-[#a09888]/70 mb-2">{contact.detail}</p>
+              <p className="text-xs text-[#c5bbaa] mb-2">{contact.detail}</p>
               <p className="text-gold font-medium text-sm">{contact.value}</p>
             </motion.a>
           ))}
