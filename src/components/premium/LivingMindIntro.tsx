@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 
 type Particle = { brainX: number; brainY: number; noiseX: number; noiseY: number; phase: number; size: number };
 
@@ -35,55 +36,57 @@ function createParticles(count: number): Particle[] {
 }
 
 export default function LivingMindIntro() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const stickyRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const progressRef = useRef(0);
   const stageRef = useRef(0);
-  const lockedRef = useRef(false);
-  const touchStart = useRef<number | null>(null);
   const [stage, setStage] = useState(0);
-  const [visible, setVisible] = useState(true);
-  useEffect(() => { stageRef.current = stage; }, [stage]);
+  const [active, setActive] = useState(true);
+  const reducedMotion = useReducedMotion();
 
   useEffect(() => {
-    if (!visible) return;
-    const oldOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    const move = (direction: 1 | -1) => {
-      if (lockedRef.current) return;
-      lockedRef.current = true;
-      if (direction === 1 && stageRef.current === story.length - 1) setVisible(false);
-      else setStage((current) => Math.max(0, Math.min(story.length - 1, current + direction)));
-      window.setTimeout(() => { lockedRef.current = false; }, 650);
+    const section = sectionRef.current;
+    const sticky = stickyRef.current;
+    if (!section || !sticky) return;
+    let frame = 0;
+    const readProgress = () => {
+      frame = 0;
+      const bounds = section.getBoundingClientRect();
+      const distance = Math.max(1, section.offsetHeight - sticky.clientHeight);
+      const progress = clamp(-bounds.top / distance);
+      progressRef.current = progress;
+      const next = Math.min(story.length - 1, Math.floor(progress * story.length));
+      if (next !== stageRef.current) {
+        stageRef.current = next;
+        setStage(next);
+      }
     };
-    const wheel = (event: WheelEvent) => { event.preventDefault(); if (Math.abs(event.deltaY) > 10) move(event.deltaY > 0 ? 1 : -1); };
-    const keys = (event: KeyboardEvent) => {
-      if (["ArrowDown", "PageDown", " "].includes(event.key)) { event.preventDefault(); move(1); }
-      if (["ArrowUp", "PageUp"].includes(event.key)) { event.preventDefault(); move(-1); }
-    };
-    const startTouch = (event: TouchEvent) => { touchStart.current = event.changedTouches[0]?.clientY ?? null; };
-    const endTouch = (event: TouchEvent) => {
-      const end = event.changedTouches[0]?.clientY;
-      if (touchStart.current !== null && end !== undefined && Math.abs(touchStart.current - end) > 34) move(touchStart.current > end ? 1 : -1);
-      touchStart.current = null;
-    };
-    window.addEventListener("wheel", wheel, { passive: false });
-    window.addEventListener("keydown", keys);
-    window.addEventListener("touchstart", startTouch, { passive: true });
-    window.addEventListener("touchend", endTouch, { passive: true });
+    const sync = () => { if (!frame) frame = requestAnimationFrame(readProgress); };
+    const observer = new IntersectionObserver(([entry]) => setActive(entry.isIntersecting));
+    observer.observe(section);
+    readProgress();
+    window.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync, { passive: true });
     return () => {
-      document.body.style.overflow = oldOverflow;
-      window.removeEventListener("wheel", wheel);
-      window.removeEventListener("keydown", keys);
-      window.removeEventListener("touchstart", startTouch);
-      window.removeEventListener("touchend", endTouch);
+      observer.disconnect();
+      window.removeEventListener("scroll", sync);
+      window.removeEventListener("resize", sync);
+      if (frame) cancelAnimationFrame(frame);
     };
-  }, [visible]);
+  }, []);
+
+  const skipIntro = () => {
+    const section = sectionRef.current;
+    if (section) window.scrollTo({ top: window.scrollY + section.getBoundingClientRect().bottom + 1, behavior: "instant" });
+  };
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    if (!canvas || !visible) return;
+    if (!canvas || !active) return;
     const context = canvas.getContext("2d");
     if (!context) return;
-    const particles = createParticles(window.innerWidth < 640 ? 145 : 290);
+    const particles = createParticles(window.innerWidth < 640 ? 112 : 218);
     const links: Array<[number, number]> = [];
     for (let i = 0; i < particles.length; i += 1) {
       particles
@@ -92,13 +95,17 @@ export default function LivingMindIntro() {
         .forEach(({ index }) => links.push([i, index]));
     }
     let animation = 0; let width = 0; let height = 0; let dpr = 1;
+    let renderedProgress = progressRef.current;
     const resize = () => {
-      width = window.innerWidth; height = window.innerHeight; dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = Math.max(1, canvas.clientWidth); height = Math.max(1, canvas.clientHeight); dpr = Math.min(window.devicePixelRatio || 1, width < 640 ? 1.4 : 1.75);
       canvas.width = width * dpr; canvas.height = height * dpr;
       context.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-    const render = (time: number) => {
-      const progress = stageRef.current / (story.length - 1);
+    const render = (now: number) => {
+      const target = progressRef.current;
+      renderedProgress = reducedMotion || Math.abs(target - renderedProgress) < 0.001 ? target : renderedProgress + (target - renderedProgress) * 0.16;
+      const progress = renderedProgress;
+      const time = reducedMotion ? 0 : now;
       // The mind is already legible at the origin; it gains coherence rather than appearing from nowhere.
       const shape = 0.32 + smooth((progress + 0.03) / 0.58) * 0.68;
       const clarity = smooth((progress - 0.16) / 0.55);
@@ -118,7 +125,9 @@ export default function LivingMindIntro() {
         points.push([cx + (particle.noiseX * (1 - shape) + (particle.brainX + waveX) * shape) * scale, cy + (particle.noiseY * (1 - shape) + (particle.brainY + waveY) * shape) * scale]);
       });
       context.lineWidth = 0.45; context.strokeStyle = `rgba(224, 183, 113, ${0.015 + clarity * 0.18})`;
-      links.forEach(([from, to]) => { context.beginPath(); context.moveTo(...points[from]); context.lineTo(...points[to]); context.stroke(); });
+      context.beginPath();
+      links.forEach(([from, to]) => { context.moveTo(...points[from]); context.lineTo(...points[to]); });
+      context.stroke();
       particles.forEach((particle, index) => {
         const [x, y] = points[index]; const pulse = 0.58 + Math.sin(time * 0.0018 + particle.phase) * 0.22;
         context.beginPath(); context.fillStyle = `rgba(255, ${188 + Math.floor(clarity * 48)}, ${94 + Math.floor(clarity * 105)}, ${0.18 + pulse * 0.62})`;
@@ -137,9 +146,7 @@ export default function LivingMindIntro() {
     resize(); animation = window.requestAnimationFrame(render);
     window.addEventListener("resize", resize);
     return () => { window.cancelAnimationFrame(animation); window.removeEventListener("resize", resize); };
-  }, [visible]);
-
-  if (!visible) return null;
+  }, [active, reducedMotion]);
   const [eyebrow, line] = story[stage];
   const openness = Math.min(1, stage / 4);
   const portalStage = stage >= 5;
@@ -147,21 +154,32 @@ export default function LivingMindIntro() {
   const rightTransform = `translate3d(calc(-50% + ${120 + openness * 290}px), -50%, ${openness * -180}px) rotateY(${-18 + openness * 10}deg) rotateZ(1.5deg)`;
 
   return (
-    <section aria-label="Introducción Toni Real. Usa el desplazamiento para avanzar." className="fixed inset-0 z-[100] overflow-hidden bg-[#020202] text-[#f7f1e7]">
-      <canvas ref={canvasRef} className="absolute inset-0" />
+    <section ref={sectionRef} aria-label="Introducción Toni Real. Usa el desplazamiento para avanzar." className="relative z-[100] h-[390svh] sm:h-[360svh] bg-[#020202] text-[#f7f1e7]">
+      <div ref={stickyRef} className="sticky top-0 h-[100svh] overflow-hidden">
+      <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_25%,rgba(0,0,0,.23)_62%,rgba(0,0,0,.87)_100%)]" />
       <div className="pointer-events-none absolute inset-0 overflow-hidden [perspective:1500px]">
-        <div className="absolute left-1/2 top-1/2 h-[72vh] w-[40vw] rounded-[4px] border border-[#e6c583]/[.18] bg-[linear-gradient(115deg,rgba(255,255,255,.10),rgba(207,165,90,.035)_28%,rgba(0,0,0,.12)_68%,rgba(255,255,255,.035))] shadow-[inset_1px_0_0_rgba(255,246,220,.14),0_30px_110px_rgba(0,0,0,.55)] backdrop-blur-[1px] transition-transform duration-700 ease-out sm:h-[105vh] sm:w-[33vw] sm:min-w-[340px] sm:backdrop-blur-[2px]" style={{ transform: leftTransform }} />
-        <div className="absolute left-1/2 top-1/2 h-[84vh] w-[48vw] rounded-[4px] border border-[#e6c583]/[.18] bg-[linear-gradient(245deg,rgba(255,255,255,.10),rgba(207,165,90,.035)_28%,rgba(0,0,0,.12)_68%,rgba(255,255,255,.035))] shadow-[inset_-1px_0_0_rgba(255,246,220,.14),0_30px_110px_rgba(0,0,0,.55)] backdrop-blur-[1px] transition-transform duration-700 ease-out sm:h-[105vh] sm:w-[33vw] sm:min-w-[340px] sm:backdrop-blur-[2px]" style={{ transform: rightTransform }} />
+        <div className="absolute left-1/2 top-1/2 h-[72vh] w-[40vw] rounded-[4px] border border-[#e6c583]/[.18] bg-[linear-gradient(115deg,rgba(255,255,255,.10),rgba(207,165,90,.035)_28%,rgba(0,0,0,.12)_68%,rgba(255,255,255,.035))] shadow-[inset_1px_0_0_rgba(255,246,220,.14),0_30px_110px_rgba(0,0,0,.55)] backdrop-blur-[1px] transition-transform duration-500 ease-out motion-reduce:transition-none sm:h-[105vh] sm:w-[33vw] sm:min-w-[340px] sm:backdrop-blur-[2px]" style={{ transform: leftTransform }} />
+        <div className="absolute left-1/2 top-1/2 h-[72vh] w-[40vw] rounded-[4px] border border-[#e6c583]/[.18] bg-[linear-gradient(245deg,rgba(255,255,255,.10),rgba(207,165,90,.035)_28%,rgba(0,0,0,.12)_68%,rgba(255,255,255,.035))] shadow-[inset_-1px_0_0_rgba(255,246,220,.14),0_30px_110px_rgba(0,0,0,.55)] backdrop-blur-[1px] transition-transform duration-500 ease-out motion-reduce:transition-none sm:h-[105vh] sm:w-[33vw] sm:min-w-[340px] sm:backdrop-blur-[2px]" style={{ transform: rightTransform }} />
       </div>
-      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[min(68vw,68vh)] w-[min(68vw,68vh)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#e7c17d]/[.12] transition-all duration-700" style={{ opacity: portalStage ? .62 : .18, transform: `translate(-50%,-50%) scale(${portalStage ? 1 : .72})` }} />
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[min(68vw,68vh)] w-[min(68vw,68vh)] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#e7c17d]/[.12] transition-all duration-500 motion-reduce:transition-none" style={{ opacity: portalStage ? .62 : .18, transform: `translate(-50%,-50%) scale(${portalStage ? 1 : .72})` }} />
       <div className="relative flex h-full flex-col justify-between p-6 sm:p-10">
         <div className="flex justify-between text-[10px] font-medium tracking-[0.34em] text-[#d6ad72] sm:text-xs"><span>TONI REAL</span><span>{String(stage + 1).padStart(2, "0")} / {String(story.length).padStart(2, "0")}</span></div>
-        <div className="mb-[15vh] max-w-3xl" style={{ textShadow: "0 2px 16px rgba(0,0,0,.95)" }}>
-          <div className="mb-3 flex items-center gap-3 text-sm font-medium tracking-[0.3em] text-[#d6ad72] sm:text-base"><span className="text-lg">↗</span>{eyebrow}</div>
-          <p className="font-display text-3xl leading-[1.08] sm:text-5xl md:text-6xl">{line}</p>
+        <div className="mb-[12svh] max-w-3xl" style={{ textShadow: "0 2px 16px rgba(0,0,0,.95)" }}>
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div key={stage} initial={{ opacity: 0, y: reducedMotion ? 0 : 14 }}
+              animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reducedMotion ? 0 : -10 }}
+              transition={{ duration: reducedMotion ? 0 : .18, ease: "easeOut" }}>
+              <div className="mb-3 flex items-center gap-3 text-sm font-medium tracking-[0.3em] text-[#d6ad72] sm:text-base"><span className="text-lg">↗</span>{eyebrow}</div>
+              <p className="font-display text-3xl leading-[1.08] sm:text-5xl md:text-6xl">{line}</p>
+            </motion.div>
+          </AnimatePresence>
         </div>
-        <div className="flex items-center gap-4 text-[10px] tracking-[0.22em] text-white/65"><span>{stage === story.length - 1 ? "DESLIZA PARA ATRAVESAR EL UMBRAL" : "DESLIZA PARA CONTINUAR"}</span><button onClick={() => setVisible(false)} className="pointer-events-auto transition hover:text-white">SALTAR</button></div>
+        <div className="flex items-center justify-between gap-4 text-[10px] tracking-[0.18em] text-white/75">
+          <span>{stage === story.length - 1 ? "DESLIZA PARA ATRAVESAR EL UMBRAL" : "DESLIZA PARA CONTINUAR"}</span>
+          <button type="button" onClick={skipIntro} className="shrink-0 rounded px-3 py-2 border border-[#d6ad72]/30 transition hover:border-[#d6ad72] hover:text-white focus-visible:outline focus-visible:outline-2" aria-label="Saltar introducción">SALTAR</button>
+        </div>
+      </div>
       </div>
     </section>
   );

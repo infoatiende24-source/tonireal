@@ -40,7 +40,7 @@ export default function Contact() {
       <div aria-hidden="true" className="absolute inset-0 bg-[#050505]" />
       <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1536px] h-[clamp(330px,90vw,460px)] sm:h-[clamp(480px,65vw,860px)] overflow-hidden">
         <Image
-          src="/toni-retrato-contacto.webp"
+          src="/toni-retrato-contacto-v2.webp"
           alt=""
           fill
           className="object-cover object-[50%_0%]"
