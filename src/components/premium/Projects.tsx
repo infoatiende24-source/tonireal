@@ -38,6 +38,17 @@ export default function Projects() {
             Si eres profesional o tienes una comunidad, podemos explorar herramientas que respeten tu identidad y complementen tu trabajo humano.
           </p>
         </motion.div>
+        <motion.article initial={{ opacity: 0, y: 24 }} animate={isInView ? { opacity: 1, y: 0 } : {}} transition={{ duration: .6 }} className="card-premium relative overflow-hidden flex flex-col gap-5 border border-gold/30">
+          <div className="absolute inset-0 pointer-events-none bg-gradient-to-br from-gold/10 via-transparent to-transparent" aria-hidden="true" />
+          <div className="relative flex flex-col gap-5">
+            <p className="text-xs tracking-wider uppercase text-gold">Nueva experiencia integrada · demostración</p>
+            <h3 className="font-display text-3xl sm:text-4xl font-bold text-[#f5f0e8]">El Reflejo <span className="text-gradient-gold">· Flujo del Día</span></h3>
+            <p className="text-[#f5f0e8] text-lg leading-relaxed">Una IA que no piensa por ti. Te ayuda a descubrir cómo piensas cuando nadie piensa por ti.</p>
+            <p className="text-[#a09888] leading-relaxed max-w-3xl">Explora los ciclos lunares, reflexiona desde cinco dimensiones y conserva tu propia historia. Una primera experiencia que podemos adaptar a profesionales del tarot, la astrología y el autoconocimiento. La guía actual es automática, no generativa.</p>
+            <a href="https://elreflejovivo.vercel.app/" target="_blank" rel="noopener noreferrer" className="btn-premium btn-premium-gold self-start inline-flex">Explorar la experiencia integrada ↗</a>
+          </div>
+        </motion.article>
+        <p className="text-center text-[#a09888] text-sm">También puedes explorar las dos experiencias originales.</p>
         <div className="grid md:grid-cols-2 gap-6">
           {projects.map((project, i) => (
             <motion.article key={project.title} initial={{ opacity: 0, y: 24 }}
