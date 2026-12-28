@@ -35,45 +35,23 @@ export default function Contact() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="contacto" ref={ref} className="relative pt-[clamp(13rem,49vw,18rem)] sm:pt-[clamp(18rem,27vw,29rem)] pb-24 sm:pb-32 overflow-hidden">
-      {/* === FUSED BACKGROUND IMAGE === */}
-      <div className="absolute inset-0">
-        {/* The photo as full-section background */}
+    <section id="contacto" ref={ref} className="relative pt-[clamp(18rem,75vw,22rem)] sm:pt-[clamp(24rem,44vw,42rem)] pb-24 sm:pb-32 overflow-hidden">
+      {/* The portrait is deliberately independent of the contact content height, so mobile never stretches it. */}
+      <div aria-hidden="true" className="absolute inset-0 bg-[#050505]" />
+      <div className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-[1536px] h-[clamp(330px,90vw,460px)] sm:h-[clamp(480px,65vw,860px)] overflow-hidden">
         <Image
-          src="/Gemini_Generated_Image_i49obli49obli49o7.jpg"
+          src="/toni-retrato-contacto.webp"
           alt=""
           fill
-          className="object-cover object-[53%_0%]"
-          sizes="100vw"
+          className="object-cover object-[50%_0%]"
+          sizes="(max-width: 1536px) 100vw, 1536px"
         />
-
-        {/* Multi-layer gradient to fuse with the dark web */}
-        {/* Top fade - blends from section above (#050505) into the image */}
-        <div
-          className="absolute inset-0"
-          style={{
-            background: "linear-gradient(to bottom, #050505 0%, rgba(5,5,5,0.22) 5%, rgba(5,5,5,0.04) 15%, rgba(5,5,5,0.08) 27%, rgba(5,5,5,0.65) 43%, rgba(5,5,5,0.78) 72%, rgba(5,5,5,0.85) 88%, #0a0a0a 100%)",
-          }}
-        />
-
-        {/* Gold accent wash */}
-        <div
-          className="absolute inset-0 mix-blend-overlay opacity-[0.06]"
-          style={{
-            background: "radial-gradient(ellipse at 30% 50%, rgba(205,168,98,0.5), transparent 70%)",
-          }}
-        />
-
-        {/* Cinematic vignette */}
-        <div className="absolute inset-0" style={{ background: "radial-gradient(ellipse at 53% 19%, transparent 12%, rgba(0,0,0,0.12) 47%, rgba(0,0,0,0.56) 100%)" }} />
-
-        {/* Subtle grain texture */}
-        <div
-          className="absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
-          }}
-        />
+        {/* A light, short entry fade followed by a progressively darker lower gradient. */}
+        <div className="absolute inset-0"
+          style={{ background: "linear-gradient(to bottom, #050505 0%, rgba(5,5,5,0.2) 5%, rgba(5,5,5,0.04) 18%, rgba(5,5,5,0.12) 44%, rgba(5,5,5,0.46) 62%, rgba(5,5,5,0.84) 82%, #050505 100%)" }} />
+        {/* Blend the horizontal edges into the surrounding site at wide viewport sizes. */}
+        <div className="absolute inset-0 hidden sm:block"
+          style={{ background: "linear-gradient(to right, #050505 0%, transparent 13%, transparent 87%, #050505 100%)" }} />
       </div>
 
       {/* Content over the fused background */}
