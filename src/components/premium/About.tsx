@@ -37,7 +37,7 @@ export default function About() {
               <div className="absolute -inset-4 rounded-full bg-gradient-to-tr from-gold/30 via-gold/10 to-gold/30 animate-[spin_8s_linear_infinite] blur-sm" />
               <div className="relative w-64 h-64 sm:w-80 sm:h-80 rounded-full overflow-hidden border-2 border-gold/30 glow-gold">
                 <Image
-                  src="/toni-retrato-presentacion-v3.webp"
+                  src="/toni-retrato-presentacion-definitivo.webp"
                   alt="Toni Real"
                   fill
                   className="object-cover object-center"
