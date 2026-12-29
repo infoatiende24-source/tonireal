@@ -41,7 +41,7 @@ export default function Footer() {
               </svg>
             </a>
             <a href="mailto:infoatiende24@gmail.com" className="text-sm text-gold/80 hover:text-gold">Email</a>
-            <a href="#proyectos" className="text-sm text-gold/80 hover:text-gold">Proyectos</a>
+            <a href="#proyectos" className="text-sm text-gold/80 hover:text-gold">Portfolio</a>
           </div>
         </div>
       </div>
